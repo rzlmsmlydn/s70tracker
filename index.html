@@ -106,7 +106,6 @@
                 <button onclick="closeBackupManagerModal()" class="text-zinc-500 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
-            <!-- Create New Snapshot Section -->
             <div class="bg-[#040505] border border-zinc-800/80 p-4 rounded-xl space-y-3">
                 <div class="flex items-start justify-between gap-3">
                     <div>
@@ -128,7 +127,6 @@
                 </div>
             </div>
 
-            <!-- Saved Backup Sheets List -->
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h4 class="text-xs sm:text-sm font-black uppercase text-slate-200 tracking-wider">Existing Backup Tabs</h4>
@@ -190,7 +188,6 @@
                 </div>
             </div>
 
-            <!-- Realistic Pace — V4 Diagnostic Breakdown -->
             <div class="bg-[#040505] border border-zinc-800/80 p-4 rounded-xl space-y-2 text-xs sm:text-sm">
                 <h4 class="text-xs sm:text-sm font-black text-white uppercase tracking-wider flex items-center gap-2 pb-1">
                     <i class="fa-solid fa-tachometer-alt text-cyan-400"></i> Realistic Pace — V4
@@ -215,7 +212,7 @@
         </div>
     </div>
 
-    <!-- APP HEADER (ALL BUTTONS GROUPED TOGETHER ON RIGHT) -->
+    <!-- APP HEADER -->
     <header class="min-h-14 sm:h-16 border-b border-emerald-500/15 bg-black/95 px-3 sm:px-6 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sticky top-0 z-30">
         <div class="flex items-center gap-2 sm:gap-2.5">
             <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white shrink-0" viewBox="235 0 530 530" fill="currentColor">
@@ -247,7 +244,6 @@
 
     <!-- MAIN DASHBOARD -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-5">
-        <!-- Row 1: Mileage Update (Open) + Incoming Maintenance (Collapsed) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             <div class="bg-[#090b0a] border border-emerald-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col h-full">
                 <div class="px-4 sm:px-5 py-3.5 border-b border-emerald-500/15 bg-[#050606]">
@@ -299,7 +295,6 @@
             </div>
         </div>
 
-        <!-- Row 2: Engine Oil Service Schedule (Collapsed) + Other Maintenance Schedule (Collapsed) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             <div class="bg-[#090b0a] border border-emerald-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col h-full">
                 <button onclick="toggleCard('card-oil-real')" class="w-full px-4 sm:px-5 py-3.5 border-b border-emerald-500/15 bg-[#050606] flex items-center justify-between text-left hover:bg-zinc-900/40 transition-colors">
@@ -345,7 +340,6 @@
             </div>
         </div>
 
-        <!-- Row 3: Time-Based Maintenance (Collapsed) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
             <div class="bg-[#090b0a] border border-emerald-500/20 rounded-2xl overflow-hidden shadow-md flex flex-col h-full">
                 <button onclick="toggleCard('card-time-maint')" class="w-full px-4 sm:px-5 py-3.5 border-b border-emerald-500/15 bg-[#050606] flex items-center justify-between text-left hover:bg-zinc-900/40 transition-colors">
@@ -435,6 +429,11 @@
                 </div>
             </div>
 
+            <div class="space-y-2.5">
+                <h4 class="text-xs sm:text-sm font-black uppercase text-slate-200 tracking-wider"><i class="fa-solid fa-oil-can text-emerald-400"></i> Oil Service Interval Overrides</h4>
+                <div id="settings-oil-overrides" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+            </div>
+
             <div class="space-y-3">
                 <h4 class="text-xs sm:text-sm font-black uppercase text-slate-200 tracking-wider"><i class="fa-solid fa-list-check text-sky-400"></i> Active Upcoming Maintenance</h4>
                 <div id="settings-active-milestones" class="space-y-2.5 max-h-60 sm:max-h-72 overflow-y-auto pr-1"></div>
@@ -451,7 +450,7 @@
         </div>
     </div>
 
-    <!-- COMPLETED MAINTENANCE LOG MODAL (YEAR ONLY & DEFAULT COLLAPSED) -->
+    <!-- COMPLETED MAINTENANCE LOG MODAL -->
     <div id="completed-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-6 overflow-y-auto">
         <div class="bg-[#0a0c0b] border border-emerald-500/20 w-full max-w-2xl rounded-2xl p-4 sm:p-6 space-y-5 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-zinc-800/90 pb-3">
@@ -564,7 +563,6 @@
                 <button onclick="closeLogModal()" class="text-zinc-500 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
             </div>
 
-            <!-- 1. Log Odometer Form -->
             <form onsubmit="handleLogSubmit(event)" autocomplete="off" class="space-y-3 bg-[#040505] border border-zinc-800/80 p-4 rounded-xl">
                 <h4 class="text-xs sm:text-sm font-black uppercase text-emerald-400 tracking-wider"><i class="fa-solid fa-gauge"></i> Log Odometer Reading</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -581,16 +579,21 @@
                         <input type="number" id="input-log-odo" autocomplete="off" required placeholder="e.g. 46870" class="w-full bg-[#080a09] border border-zinc-800 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none font-mono font-bold">
                     </div>
                 </div>
-                <div class="flex items-center gap-2.5 bg-[#080a09] border border-zinc-800/80 p-3 rounded-xl">
-                    <input type="checkbox" id="input-log-oil" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer">
-                    <label for="input-log-oil" class="text-xs sm:text-sm font-bold text-slate-200 cursor-pointer select-none">
-                        Engine Oil Changed?
-                    </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center bg-[#080a09] border border-zinc-800/80 p-3 rounded-xl">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="input-log-oil" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer">
+                        <label for="input-log-oil" class="text-xs sm:text-sm font-bold text-slate-200 cursor-pointer select-none">
+                            Engine Oil Changed?
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">Interval Override (km)</label>
+                        <input type="number" id="input-log-oil-interval" autocomplete="off" placeholder="Default (Hub)" class="w-full bg-[#040505] border border-zinc-800 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none">
+                    </div>
                 </div>
                 <button type="submit" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs sm:text-sm uppercase rounded-xl transition-all shadow-md">Save Odometer</button>
             </form>
 
-            <!-- 2. Add New Maintenance Record -->
             <div class="space-y-3 bg-[#040505] border border-zinc-800/80 p-4 rounded-xl">
                 <h4 class="text-xs sm:text-sm font-black uppercase text-amber-400 tracking-wider"><i class="fa-solid fa-plus-circle"></i> Add New Maintenance Record</h4>
                 <form onsubmit="handleAddMilestone(event)" autocomplete="off" class="space-y-3">
@@ -608,7 +611,6 @@
                 </form>
             </div>
 
-            <!-- 3. Add Time-Based Maintenance -->
             <div class="space-y-3 bg-[#040505] border border-zinc-800/80 p-4 rounded-xl">
                 <h4 class="text-xs sm:text-sm font-black uppercase text-emerald-400 tracking-wider"><i class="fa-solid fa-clock"></i> Add Time-Based Maintenance</h4>
                 <form onsubmit="handleAddTimeMaint(event)" autocomplete="off" class="space-y-3">
@@ -820,14 +822,26 @@
             return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
 
+        function parsePositiveInterval(val) {
+            if (val === undefined || val === null || val === '') return null;
+            const n = parseInt(String(val).replace(/,/g, ''), 10);
+            return (!isNaN(n) && n > 0) ? n : null;
+        }
+
         function deduplicateLoadedData() {
-            const seenLogs = new Set();
-            logs = logs.filter(l => {
+            const seenLogs = new Map();
+            logs.forEach(l => {
                 const key = `${l.date}|${l.odo}|${l.oilService ? 1 : 0}`;
-                if (seenLogs.has(key)) return false;
-                seenLogs.add(key);
-                return true;
+                if (!seenLogs.has(key)) {
+                    seenLogs.set(key, l);
+                } else {
+                    const existing = seenLogs.get(key);
+                    if (existing.oilInterval == null && l.oilInterval != null) {
+                        existing.oilInterval = l.oilInterval;
+                    }
+                }
             });
+            logs = Array.from(seenLogs.values());
 
             const seenMilestones = new Map();
             milestones.forEach(m => {
@@ -872,13 +886,9 @@
 
             toast.className = `bg-[#0a0c0b] border ${borderColor} px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0`;
             toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
-            
             container.appendChild(toast);
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('translate-y-2', 'opacity-0');
                 setTimeout(() => toast.remove(), 300);
@@ -904,9 +914,7 @@
             calculateFromOdo();
         }
 
-        function closeCalculatorModal() {
-            document.getElementById('calculator-modal').classList.add('hidden');
-        }
+        function closeCalculatorModal() { document.getElementById('calculator-modal').classList.add('hidden'); }
 
         function openFuelModal() {
             document.getElementById('fuel-modal').classList.remove('hidden');
@@ -914,9 +922,7 @@
             renderFuelList();
         }
 
-        function closeFuelModal() {
-            document.getElementById('fuel-modal').classList.add('hidden');
-        }
+        function closeFuelModal() { document.getElementById('fuel-modal').classList.add('hidden'); }
 
         function openBackupManagerModal() {
             showSnapshotConfirmStep(false);
@@ -954,6 +960,7 @@
                     date: l ? l.date : "",
                     odo: l ? l.odo : "",
                     oilService: l ? (l.oilService ? "TRUE" : "") : "",
+                    oilInterval: l && l.oilInterval != null ? l.oilInterval : "",
                     targetOdo: m ? m.targetOdo : "",
                     notes: m ? m.notes : "",
                     details: m ? (m.details || '') : "",
@@ -1056,7 +1063,7 @@
             if (!dateStr) return getTodayLocalISO();
             const trimmed = String(dateStr).trim();
             if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
-            
+
             const parts = trimmed.split(' ');
             if (parts.length === 3) {
                 const months = {
@@ -1145,7 +1152,7 @@
             try {
                 const res = await fetch(SCRIPT_URL);
                 const rows = await res.json();
-                
+
                 logs = [];
                 milestones = [];
                 timeMaint = [];
@@ -1160,7 +1167,8 @@
                                     id: r.id || (String(r.date) + '-' + String(odoVal)),
                                     date: parseFlexibleDate(r.date),
                                     odo: odoVal,
-                                    oilService: String(r.oilService).toLowerCase() === 'true' || r.oilService === true || r.oilService === 'TRUE'
+                                    oilService: String(r.oilService).toLowerCase() === 'true' || r.oilService === true || r.oilService === 'TRUE',
+                                    oilInterval: parsePositiveInterval(r.oilInterval)
                                 });
                             }
                         }
@@ -1192,7 +1200,7 @@
                 }
 
                 deduplicateLoadedData();
-                
+
                 if (logs.length === 0) {
                     document.getElementById('row-date').textContent = 'No Sheet Data';
                     document.getElementById('content-card-incoming').innerHTML = '<div class="text-zinc-500 p-3">Google Sheet is empty or unlinked.</div>';
@@ -1224,7 +1232,6 @@
             }
         }
 
-        // Rounds UP to the next whole day for forecast arrival dates
         function addDaysCeiling(baseDateStr, daysToAdd) {
             if (!isFinite(daysToAdd) || daysToAdd <= 0) return 'Due Now';
             const parts = baseDateStr.split('T')[0].split('-');
@@ -1259,18 +1266,12 @@
             return Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
         }
 
-        // Realistic Pace V4: uses actual readings only; locks onto exact 28-day mark first,
-        // and breaks equidistant ties in favor of <= 28 days so it never drifts past 28 days unnecessarily
         function find28DayPaceAnchor(sortedLogs, latest) {
             if (sortedLogs.length <= 1) return sortedLogs[0];
 
-            // 1. Prioritize an exact 28-day match (use earliest reading on that day for full span)
             const exactMatches = sortedLogs.slice(0, -1).filter(l => daysBetween(l.date, latest.date) === RECENT_WINDOW_DAYS);
-            if (exactMatches.length > 0) {
-                return exactMatches[0];
-            }
+            if (exactMatches.length > 0) return exactMatches[0];
 
-            // 2. Otherwise pick closest actual reading to 28 days, preferring <= 28 days on ties
             let bestLog = sortedLogs[0];
             let bestDiffFrom28 = Infinity;
             let bestElapsed = 0;
@@ -1293,6 +1294,10 @@
             return bestLog;
         }
 
+        function getOilIntervalForLog(oilLog) {
+            return (oilLog && oilLog.oilInterval != null) ? oilLog.oilInterval : oilInterval;
+        }
+
         function recalculateAll() {
             try {
                 if (logs.length === 0) return;
@@ -1306,21 +1311,19 @@
 
                 const oilServices = logs.filter(l => l.oilService);
                 const lastOil = oilServices.length > 0 ? oilServices[oilServices.length - 1] : logs[0];
+                const activeOilInterval = getOilIntervalForLog(lastOil);
 
                 const oilUsed = latest.odo - lastOil.odo;
-                const oilRemaining = Math.max(0, oilInterval - oilUsed);
-                const oilPct = Math.min(100, Math.round((oilUsed / oilInterval) * 100));
+                const oilRemaining = Math.max(0, activeOilInterval - oilUsed);
+                const oilPct = Math.min(100, Math.round((oilUsed / activeOilInterval) * 100));
 
-                // Long-term pace — since latest oil service (40% weight)
                 const longTermDays = daysBetween(lastOil.date, latest.date);
                 const longTermPace = oilUsed / longTermDays;
 
-                // Recent pace — 28-day window using actual odometer readings (60% weight)
                 const recentAnchor = find28DayPaceAnchor(logs, latest);
                 const recentDays = daysBetween(recentAnchor.date, latest.date);
                 const recentPace = (latest.odo - recentAnchor.odo) / recentDays;
 
-                // Weighted Realistic Pace V4
                 const weightedRealisticPace = (recentPace * 0.60) + (longTermPace * 0.40);
                 globalEffectivePace = (weightedRealisticPace > 0 && isFinite(weightedRealisticPace)) ? weightedRealisticPace : FALLBACK_PACE;
 
@@ -1329,7 +1332,7 @@
                 document.getElementById('row-daily-delta').textContent = `(+${dailyDelta.toLocaleString()} km)`;
                 document.getElementById('row-last-oil').textContent = `${lastOil.odo.toLocaleString()} km — ${formatDateDisplay(lastOil.date)}`;
                 document.getElementById('row-oil-used').textContent = `${oilUsed.toLocaleString()} km (${longTermDays} days ago)`;
-                document.getElementById('row-oil-remaining').textContent = `${oilRemaining.toLocaleString()}/${oilInterval.toLocaleString()} km`;
+                document.getElementById('row-oil-remaining').textContent = `${oilRemaining.toLocaleString()}/${activeOilInterval.toLocaleString()} km`;
                 document.getElementById('kpi-oil-bar').style.width = `${oilPct}%`;
 
                 const spanText = formatShortSpan(recentAnchor.date, latest.date);
@@ -1339,11 +1342,24 @@
                 document.getElementById('pace-longterm').textContent = `${longTermPace.toFixed(2)} km/day`;
                 document.getElementById('pace-weighted').textContent = `${globalEffectivePace.toFixed(2)} km/day`;
 
+                // Build stepped Engine Oil Service Schedule using per-service overrides
+                const oilOverrideByOdo = new Map();
+                oilServices.forEach(s => {
+                    if (s.oilInterval != null) oilOverrideByOdo.set(s.odo, s.oilInterval);
+                });
+
                 let oilRealHtml = '';
                 let oilRealItems = [];
+                let cursorOdo = lastOil.odo;
+                let stepInterval = activeOilInterval;
 
                 for (let i = 1; i <= 20; i++) {
-                    const targetOdo = lastOil.odo + (oilInterval * i);
+                    if (oilOverrideByOdo.has(cursorOdo)) {
+                        stepInterval = oilOverrideByOdo.get(cursorOdo);
+                    }
+                    const targetOdo = cursorOdo + stepInterval;
+                    cursorOdo = targetOdo;
+
                     if (targetOdo <= latest.odo) continue;
                     const kmLeft = targetOdo - latest.odo;
                     const realDate = addDaysCeiling(latest.date, kmLeft / globalEffectivePace);
@@ -1402,7 +1418,8 @@
 
                 renderTimeMaintCard();
 
-                let allIncoming = [...oilRealItems, ...maintRealItems];
+                // Incoming Maintenance includes ONLY the single next oil service
+                let allIncoming = [...oilRealItems.slice(0, 1), ...maintRealItems];
                 timeMaint.forEach(t => {
                     allIncoming.push({
                         title: t.title,
@@ -1432,7 +1449,6 @@
                 renderFuelList();
                 calculateFromDate();
                 calculateFromOdo();
-
             } catch (err) {
                 console.error("Error in recalculateAll:", err);
             }
@@ -1442,22 +1458,17 @@
             if (logs.length === 0) return;
             const targetDateStr = document.getElementById('calc-input-date').value;
             const latest = logs[logs.length - 1];
-
             const odoRealEl = document.getElementById('calc-result-odo-realistic');
 
             if (!targetDateStr) {
                 odoRealEl.textContent = '-- km';
                 return;
             }
-
             const days = daysBetween(latest.date, targetDateStr);
-            const isPast = parseDateGB(targetDateStr) < parseDateGB(latest.date);
-
-            if (isPast) {
+            if (parseDateGB(targetDateStr) < parseDateGB(latest.date)) {
                 odoRealEl.textContent = 'Date is prior to latest log';
                 return;
             }
-
             const odoRealistic = Math.round(latest.odo + (days * globalEffectivePace));
             odoRealEl.textContent = `${odoRealistic.toLocaleString()} km`;
         }
@@ -1466,22 +1477,17 @@
             if (logs.length === 0) return;
             const targetOdoVal = parseInt(document.getElementById('calc-input-odo').value, 10);
             const latest = logs[logs.length - 1];
-
             const dateRealEl = document.getElementById('calc-result-date-realistic');
 
             if (isNaN(targetOdoVal)) {
                 dateRealEl.textContent = '--';
                 return;
             }
-
             if (targetOdoVal <= latest.odo) {
                 dateRealEl.textContent = 'Odo is less than current';
                 return;
             }
-
-            const kmNeeded = targetOdoVal - latest.odo;
-            const daysRealistic = kmNeeded / globalEffectivePace;
-
+            const daysRealistic = (targetOdoVal - latest.odo) / globalEffectivePace;
             dateRealEl.textContent = addDaysCeiling(latest.date, daysRealistic);
         }
 
@@ -1533,15 +1539,9 @@
             e.preventDefault();
             const date = document.getElementById('input-fuel-date').value;
             const cost = parseFloat(document.getElementById('input-fuel-cost').value) || 0;
-
             if (!date) return;
 
-            fuelLogs.push({
-                id: Date.now().toString() + Math.random(),
-                date,
-                cost
-            });
-
+            fuelLogs.push({ id: Date.now().toString() + Math.random(), date, cost });
             document.getElementById('input-fuel-cost').value = '';
             setDateFieldValue('input-fuel-date', getTodayLocalISO());
 
@@ -1638,8 +1638,38 @@
             document.getElementById('total-fuel-spent-badge').textContent = `$${totalFuelCost.toFixed(2)}`;
         }
 
+        function saveOilOverride(logId) {
+            const input = document.getElementById('oil-override-' + logId);
+            if (!input) return;
+            const target = logs.find(l => l.id === logId);
+            if (!target) return;
+            target.oilInterval = parsePositiveInterval(input.value);
+            recalculateAll();
+            pushDataToCloud();
+            showToast(target.oilInterval ? `Oil interval set to ${target.oilInterval.toLocaleString()} km` : 'Reverted to global oil interval');
+        }
+
         function renderSettingsLists() {
             document.getElementById('input-oil-interval').value = oilInterval;
+
+            const overridesDiv = document.getElementById('settings-oil-overrides');
+            const oilLogs = [...logs].filter(l => l.oilService).sort((a, b) => b.odo - a.odo);
+            if (oilLogs.length === 0) {
+                overridesDiv.innerHTML = '<div class="text-zinc-500 italic text-xs">No oil services logged yet.</div>';
+            } else {
+                overridesDiv.innerHTML = oilLogs.map(l => `
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-[#040505] border border-zinc-800/60 px-3 py-2 rounded-xl font-mono text-xs">
+                        <div class="text-slate-300 whitespace-nowrap">
+                            <span class="text-emerald-400 font-bold">${l.odo.toLocaleString()} km</span>
+                            <span class="text-zinc-500 ml-1">${formatDateDisplay(l.date)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <input type="number" id="oil-override-${escapeAttr(l.id)}" value="${l.oilInterval != null ? l.oilInterval : ''}" placeholder="${oilInterval}" class="w-24 bg-[#080a09] border border-zinc-800 focus:border-emerald-400 rounded-lg px-2 py-1 text-white text-right focus:outline-none">
+                            <button type="button" onclick="saveOilOverride('${escapeAttr(l.id)}')" class="px-2.5 py-1 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 rounded-lg font-bold">Set</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
 
             const activeDiv = document.getElementById('settings-active-milestones');
             const activeList = milestones.filter(m => !m.done);
@@ -1793,6 +1823,7 @@
                     const matchingLog = logs.find(l => l.odo === targetOdo && l.oilService);
                     if (matchingLog) {
                         matchingLog.oilService = false;
+                        matchingLog.oilInterval = null;
                     }
                 } else {
                     m.done = false;
@@ -1962,14 +1993,7 @@
             const titleVal = document.getElementById('input-new-title').value.trim();
             if (isNaN(odoVal) || !titleVal) return;
 
-            milestones.push({ 
-                targetOdo: odoVal, 
-                notes: titleVal, 
-                details: '', 
-                cost: 0, 
-                done: false 
-            });
-
+            milestones.push({ targetOdo: odoVal, notes: titleVal, details: '', cost: 0, done: false });
             deduplicateLoadedData();
             document.getElementById('input-new-odo').value = '';
             document.getElementById('input-new-title').value = '';
@@ -2027,12 +2051,14 @@
             const logDate = document.getElementById('input-log-date').value;
             const logOdo = parseInt(document.getElementById('input-log-odo').value, 10);
             const isOilChanged = document.getElementById('input-log-oil').checked;
+            const intervalOverride = parsePositiveInterval(document.getElementById('input-log-oil-interval').value);
 
-            const newEntry = { 
+            const newEntry = {
                 id: 'log-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
-                date: logDate, 
-                odo: logOdo, 
-                oilService: isOilChanged 
+                date: logDate,
+                odo: logOdo,
+                oilService: isOilChanged,
+                oilInterval: isOilChanged ? intervalOverride : null
             };
             logs.push(newEntry);
 
@@ -2043,9 +2069,10 @@
             deduplicateLoadedData();
             recalculateAll();
             closeLogModal();
-            
+
             document.getElementById('input-log-odo').value = '';
             document.getElementById('input-log-oil').checked = false;
+            document.getElementById('input-log-oil-interval').value = '';
 
             if (isOilChanged) {
                 openCompleteModal(logOdo, 'Engine Oil Service');
