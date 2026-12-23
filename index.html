@@ -343,7 +343,7 @@
                             <span class="text-slate-300 font-bold">Remaining to Oil Service</span>
                             <div class="flex items-center gap-2">
                                 <span id="row-oil-remaining" class="font-mono font-black text-amber-400 text-sm sm:text-base">--</span>
-                                <button type="button" onclick="openCurrentOilIntervalModal()" title="Edit Current Oil Interval" aria-label="Edit Current Oil Interval" class="p-1.5 rounded bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 text-xs transition-colors">
+                                <button type="button" onclick="openCurrentOilIntervalModal()" title="Edit Current Oil Interval" aria-label="Edit Current Oil Interval" class="text-sky-400 hover:text-sky-300 text-xs transition-colors">
                                     <i class="fa-solid fa-gear"></i>
                                 </button>
                             </div>
@@ -1566,7 +1566,7 @@
                     oilRealHtml = `
                         <tr>
                             <td colspan="4" class="py-4 px-4 text-center text-zinc-400">
-                                No oil interval set in Column <span class="font-mono text-sky-400">P</span>. Click <button type="button" onclick="openCurrentOilIntervalModal()" title="Edit Current Oil Interval" aria-label="Edit Current Oil Interval" class="inline-flex items-center justify-center p-1 rounded bg-sky-500/10 text-sky-400 align-middle"><i class="fa-solid fa-gear text-[11px]"></i></button> in Mileage Update.
+                                No oil interval set in Column <span class="font-mono text-sky-400">P</span>. Click <button type="button" onclick="openCurrentOilIntervalModal()" title="Edit Current Oil Interval" aria-label="Edit Current Oil Interval" class="inline-flex items-center text-sky-400 hover:text-sky-300 align-middle"><i class="fa-solid fa-gear text-[11px]"></i></button> in Mileage Update.
                             </td>
                         </tr>
                     `;
@@ -1605,7 +1605,7 @@
                                 <td class="py-2.5 px-3 sm:px-4 whitespace-nowrap ${dateColor}">${realDate}</td>
                                 <td class="py-2.5 px-3 sm:px-4 text-right whitespace-nowrap ${daysColor}">${daysLeftText}</td>
                                 <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
-                                    <button type="button" onclick="openEditOilIntervalModal(${targetOdo}, ${currentStep})" title="Edit Oil Interval" aria-label="Edit Oil Interval" class="p-1.5 rounded bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 text-xs transition-colors">
+                                    <button type="button" onclick="openEditOilIntervalModal(${targetOdo}, ${currentStep})" title="Edit Oil Interval" aria-label="Edit Oil Interval" class="text-sky-400 hover:text-sky-300 text-xs transition-colors">
                                         <i class="fa-solid fa-gear"></i>
                                     </button>
                                 </td>
